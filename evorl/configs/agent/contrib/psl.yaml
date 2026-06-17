@@ -1,0 +1,58 @@
+# @package _global_
+# PSL-PPO: Pareto Set Learning with PPO base agent
+
+workflow_cls: evorl.algorithms.contrib.psl.PSLPPOWorkflow
+
+# PSL-specific parameters
+num_objectives: 2
+preference_sampling: "uniform"  # Options: "uniform", "dirichlet", "corner"
+scalarization_method: "weighted_sum"  # Options: "weighted_sum", "chebyshev"
+
+# Environment
+num_envs: 4
+
+# Normalization
+normalize_obs: true
+normalize_gae: true
+
+# Rollout
+rollout_length: 512  # batch_size = rollout_length * num_envs = 2048
+discount: 0.99
+gae_lambda: 0.95
+clip_epsilon: 0.2
+
+gae_horizon: 0
+
+# Minibatch
+minibatch_size: 256
+reuse_rollout_epochs: 4
+
+# Training
+total_timesteps: 5000000
+
+# Evaluation
+num_eval_envs: 16
+eval_episodes: 16
+eval_interval: 50
+
+# Loss weights (same as PPO)
+loss_weights:
+  actor_loss: 1.0
+  critic_loss: 0.5
+  actor_entropy: -0.01
+
+# Optimizer
+optimizer:
+  lr: 0.0003
+  grad_clip_norm: 10.0
+
+# Agent network architecture
+agent_network:
+  actor_hidden_layer_sizes: [256, 256]
+  critic_hidden_layer_sizes: [256, 256]
+  policy_obs_key: null
+  value_obs_key: null
+
+# FiLM hypernetwork architecture
+hypernet:
+  film_hidden_sizes: [256]

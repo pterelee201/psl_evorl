@@ -1,0 +1,54 @@
+# @package _global_
+# PSL-SAC: Pareto Set Learning with SAC base agent
+
+workflow_cls: evorl.algorithms.contrib.psl.PSLSACWorkflow
+
+# PSL-specific parameters
+num_objectives: 2
+preference_sampling: "uniform"  # Options: "uniform", "dirichlet", "corner"
+scalarization_method: "weighted_sum"  # Options: "weighted_sum", "chebyshev"
+
+# Environment
+num_envs: 1
+normalize_obs: false
+rollout_length: 2
+discount: 0.99
+total_timesteps: 5000000
+fold_iters: 8192
+
+# Evaluation
+num_eval_envs: 16
+eval_episodes: 16
+eval_interval: 8192
+
+# Off-policy parameters
+random_timesteps: 4096
+learning_start_timesteps: 4096
+batch_size: 256
+replay_buffer_capacity: 1000000
+
+# SAC-specific
+tau: 0.005
+adaptive_alpha: false
+alpha: 0.2
+actor_update_interval: 2
+num_updates_per_iter: 1
+
+# Optimizer
+optimizer:
+  lr: 0.0003
+  grad_clip_norm: 0
+
+# Agent network architecture
+agent_network:
+  num_critics: 2
+  critic_hidden_layer_sizes: [256, 256]
+  actor_hidden_layer_sizes: [256, 256]
+  policy_obs_key: null
+  value_obs_key: null
+
+# FiLM hypernetwork architecture
+hypernet:
+  film_hidden_sizes: [256]
+
+save_replay_buffer: true

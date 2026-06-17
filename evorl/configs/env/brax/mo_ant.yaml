@@ -1,0 +1,10 @@
+env_name: ant
+env_type: brax
+max_episode_steps: 1000
+multi_objective: true
+objectives:
+  forward:
+    - reward_forward
+  energy:
+    - reward_ctrl
+    - reward_contact
